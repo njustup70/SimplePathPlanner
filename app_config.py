@@ -32,21 +32,21 @@ DEFAULT_PROFILE = 0
 # Profile-specific image and grid mapping configs.
 PROFILE_CONFIGS: dict[int, ProfileConfig] = {
     0: ProfileConfig(
-        background_image_path="bkgrd.png",
+        background_image_path="2027_red.png",
         grid_x0=2,
         grid_y0=796,
         grid_x1=372,
         grid_y1=54,
     ),
     1: ProfileConfig(
-        background_image_path="bkgrd_red.png",
+        background_image_path="2027_red.png",
         grid_x0=70,
         grid_y0=785,
         grid_x1=440,
         grid_y1=44,
     ),
     2: ProfileConfig(
-        background_image_path="bkgrd.png",
+        background_image_path="2027_blue.png",
         grid_x0=2,
         grid_y0=796,
         grid_x1=372,

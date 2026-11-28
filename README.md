@@ -1,4 +1,6 @@
 # SimplePathPlanner
+author: Huangney
+
 ## 快速开始
 如果你是用于RC的路径规划，请在根目录运行如下命令：
 
