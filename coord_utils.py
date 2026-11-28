@@ -17,7 +17,7 @@ def grid_data_bounds(has_image: bool, img_w: int, img_h: int, grid_x0: float, gr
 
 def grid_to_data(gx: float, gy: float, has_image: bool, img_w: int, img_h: int, grid_x0: float, grid_y0: float, grid_x1: float, grid_y1: float):
     dx0, dy0, dx1, dy1 = grid_data_bounds(has_image, img_w, img_h, grid_x0, grid_y0, grid_x1, grid_y1)
-    dx = dx0 + gy / GRID_WIDTH * (dx1 - dx0)
+    dx = dx1 - gy / GRID_WIDTH * (dx1 - dx0)
     dy = dy0 + gx / GRID_HEIGHT * (dy1 - dy0)
     return dx, dy
 
@@ -27,13 +27,13 @@ def data_to_grid(dx: float, dy: float, has_image: bool, img_w: int, img_h: int, 
     if dx1 == dx0 or dy1 == dy0:
         return None, None
     gx = (dy - dy0) / (dy1 - dy0) * GRID_HEIGHT
-    gy = (dx - dx0) / (dx1 - dx0) * GRID_WIDTH
+    gy = (dx1 - dx) / (dx1 - dx0) * GRID_WIDTH
     return gx, gy
 
 
 def grid_vec_to_data_vec(vx: float, vy: float, has_image: bool, img_w: int, img_h: int, grid_x0: float, grid_y0: float, grid_x1: float, grid_y1: float):
     dx0, dy0, dx1, dy1 = grid_data_bounds(has_image, img_w, img_h, grid_x0, grid_y0, grid_x1, grid_y1)
-    vdx = vy / GRID_WIDTH * (dx1 - dx0)
+    vdx = -vy / GRID_WIDTH * (dx1 - dx0)
     vdy = vx / GRID_HEIGHT * (dy1 - dy0)
     return vdx, vdy
 

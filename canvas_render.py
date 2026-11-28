@@ -22,6 +22,16 @@ from coord_utils import (
 from path_planner import Obstacle, build_path
 
 
+def _grid_ticks(limit: float) -> list[float]:
+    """生成 0..limit 的网格刻度，支持小数边界（末尾自动补边界线）。"""
+    limit = float(limit)
+    whole = int(np.floor(limit))
+    ticks = [float(i) for i in range(whole + 1)]
+    if not np.isclose(ticks[-1], limit):
+        ticks.append(limit)
+    return ticks
+
+
 class CanvasRenderMixin:
     def _grid_bounds_tuple(self):
         c = self.profile_config
@@ -107,10 +117,10 @@ class CanvasRenderMixin:
     def _draw_grid_lines(self):
         bx0, by0, bx1, by1 = self._grid_bounds_tuple()
         dx0, dy0, dx1, dy1 = grid_data_bounds(self._has_image, self._img_w, self._img_h, bx0, by0, bx1, by1)
-        for gy in range(GRID_WIDTH + 1):
+        for gy in _grid_ticks(GRID_WIDTH):
             dx, _ = grid_to_data(0, gy, self._has_image, self._img_w, self._img_h, bx0, by0, bx1, by1)
             self.ax.plot([dx, dx], [dy0, dy1], color="black", linewidth=0.5, zorder=2)
-        for gx in range(GRID_HEIGHT + 1):
+        for gx in _grid_ticks(GRID_HEIGHT):
             _, dy = grid_to_data(gx, 0, self._has_image, self._img_w, self._img_h, bx0, by0, bx1, by1)
             self.ax.plot([dx0, dx1], [dy, dy], color="black", linewidth=0.5, zorder=2)
 
@@ -123,21 +133,21 @@ class CanvasRenderMixin:
         len_y = 0.14 * span_y
         len_x = 0.28 * span_x
 
-        self.ax.annotate("", xy=(ox, oy - len_y), xytext=(ox, oy),
+        self.ax.annotate("", xy=(ox, oy + len_y), xytext=(ox, oy),
                          arrowprops=dict(arrowstyle="->", color="dodgerblue", lw=3.2), zorder=7)
-        self.ax.annotate("", xy=(ox + len_x, oy), xytext=(ox, oy),
+        self.ax.annotate("", xy=(ox - len_x, oy), xytext=(ox, oy),
                          arrowprops=dict(arrowstyle="->", color="seagreen", lw=3.2), zorder=7)
-        self.ax.text(ox, oy - len_y, " +x", color="dodgerblue", fontsize=9, va="top", ha="center", zorder=8)
-        self.ax.text(ox + len_x, oy, " +y", color="seagreen", fontsize=9, va="center", ha="left", zorder=8)
+        self.ax.text(ox, oy + len_y, " +x", color="dodgerblue", fontsize=9, va="bottom", ha="center", zorder=8)
+        self.ax.text(ox - len_x, oy, " +y", color="seagreen", fontsize=9, va="center", ha="right", zorder=8)
 
         radius = 0.38 * min(len_x, len_y)
-        self.ax.add_patch(Arc((ox, oy), 2 * radius, 2 * radius, angle=0, theta1=-90, theta2=0,
+        self.ax.add_patch(Arc((ox, oy), 2 * radius, 2 * radius, angle=0, theta1=90, theta2=180,
                               color="darkorange", lw=1.8, zorder=7))
-        tail = (ox + radius * np.cos(np.deg2rad(-20)), oy + radius * np.sin(np.deg2rad(-20)))
-        head = (ox + radius * np.cos(np.deg2rad(0)), oy + radius * np.sin(np.deg2rad(0)))
+        tail = (ox + radius * np.cos(np.deg2rad(110)), oy + radius * np.sin(np.deg2rad(110)))
+        head = (ox + radius * np.cos(np.deg2rad(180)), oy + radius * np.sin(np.deg2rad(180)))
         self.ax.annotate("", xy=head, xytext=tail,
                          arrowprops=dict(arrowstyle="->", color="darkorange", lw=1.8), zorder=8)
-        self.ax.text(ox + 0.55 * radius, oy - 0.55 * radius, " +w", color="darkorange", fontsize=9, zorder=8)
+        self.ax.text(ox - 0.55 * radius, oy + 0.55 * radius, " +w", color="darkorange", fontsize=9, zorder=8)
 
     def _draw_points(self):
         bx0, by0, bx1, by1 = self._grid_bounds_tuple()

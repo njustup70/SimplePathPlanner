@@ -18,7 +18,7 @@ from coord_utils import (
     grid_to_data,
     grid_vec_to_data_vec,
 )
-from app_config import DEFAULT_PROFILE, get_profile_config
+from app_config import DEFAULT_PROFILE, GRID_HEIGHT, GRID_WIDTH, get_profile_config
 import main as main_module
 from main import parse_args
 from path_planner import Obstacle, Waypoint, SpeedLimits, build_path, dump_session, load_session, export_path_cpp
@@ -366,8 +366,8 @@ def test_coord_vector_transform_matches_bounds_scale():
     dx0, dy0, dx1, dy1 = grid_data_bounds(has_image, img_w, img_h, cfg.grid_x0, cfg.grid_y0, cfg.grid_x1, cfg.grid_y1)
     vdx, vdy = grid_vec_to_data_vec(vx, vy, has_image, img_w, img_h, cfg.grid_x0, cfg.grid_y0, cfg.grid_x1, cfg.grid_y1)
 
-    expected_vdx = vy / 6.0 * (dx1 - dx0)
-    expected_vdy = vx / 12.0 * (dy1 - dy0)
+    expected_vdx = -vy / GRID_WIDTH * (dx1 - dx0)
+    expected_vdy = vx / GRID_HEIGHT * (dy1 - dy0)
 
     assert abs(vdx - expected_vdx) < 1e-9, (
         "vdx scale mismatch; "
