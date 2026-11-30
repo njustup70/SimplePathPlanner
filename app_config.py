@@ -4,8 +4,8 @@
 from dataclasses import dataclass
 
 # Logical grid dimensions
-GRID_WIDTH = 6
-GRID_HEIGHT = 12
+GRID_WIDTH = 5.5
+GRID_HEIGHT = 11
 
 # Visual tuning
 BACKGROUND_ALPHA = 0.35
@@ -30,27 +30,29 @@ class ProfileConfig:
 DEFAULT_PROFILE = 0
 
 # Profile-specific image and grid mapping configs.
+# 坐标约定：grid(0,0) 位于图片「右下角」，grid x 向上（+x）、grid y 向左（+y）。
+# 即 grid_x0/grid_y0 取图片右侧靠下处，grid_x1/grid_y1 取图片左侧靠上处。
 PROFILE_CONFIGS: dict[int, ProfileConfig] = {
     0: ProfileConfig(
-        background_image_path="2027_red.png",
-        grid_x0=2,
-        grid_y0=796,
-        grid_x1=372,
-        grid_y1=54,
+        background_image_path="2027_blue.png",
+        grid_x0=315,
+        grid_y0=2,
+        grid_x1=1,
+        grid_y1=631,
     ),
     1: ProfileConfig(
-        background_image_path="2027_red.png",
-        grid_x0=70,
-        grid_y0=785,
-        grid_x1=440,
-        grid_y1=44,
+        background_image_path="2027_blue.png",
+        grid_x0=315,
+        grid_y0=2,
+        grid_x1=1,
+        grid_y1=631,
     ),
     2: ProfileConfig(
-        background_image_path="2027_blue.png",
-        grid_x0=2,
-        grid_y0=796,
-        grid_x1=372,
-        grid_y1=54,
+        background_image_path="2027_red.png",
+        grid_x0=315,
+        grid_y0=2,
+        grid_x1=1,
+        grid_y1=630,
     ),
 }
 

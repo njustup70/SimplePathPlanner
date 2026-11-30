@@ -30,7 +30,7 @@ class CanvasCommandMixin:
         print("  editpoint idx x, y[, theta]   修改指定路径点（中间点可省略 theta）")
         print("  set <idx> <field> <value>   单独修改点约束（field: x/y/theta/vx/vy/speed/vw）")
         print("           示例: set 2 speed 0.8, set 1 vy -0.3, set 3 vx 1.0")
-        print("           坐标范围：x in [0,{GRID_HEIGHT}], y in [0,{GRID_WIDTH}]")
+        print(f"           坐标范围：x in [0,{GRID_HEIGHT}], y in [0,{GRID_WIDTH}]  (原点在图片右下角，x 向上，y 向左)")
         print("  plan      重新规划路径并打印摘要")
         print("  solver [coupled|legacy|toppra]   查看速度求解器（旧名称会映射到 coupled）")
         print("  density d 设置路径采样密度 (d >= 1.0)")
@@ -43,7 +43,7 @@ class CanvasCommandMixin:
         print("  save [文件]   保存当前路径点和设置到 JSON；不填时保存到当前已加载文件")
         print("  load <文件>   从 JSON 加载路径点和设置（并记住该文件名）")
         print("  reverse   逆序所有路径点（最后一个点变成 P1，P1 变成最后一个点）")
-        print("  symmetry  将所有关键点 y 坐标对称映射为 6-y（theta 和 vy 同步翻转）")
+        print(f"  symmetry  将所有关键点 y 坐标对称映射为 {GRID_WIDTH}-y（theta 和 vy 同步翻转）")
         print("  export [文件] [name=PathName] [scale=1.0]   导出 MCU C++ 路径头文件")
         print("  鼠标悬停在画布上按 a   在当前鼠标位置新增一个点")
         print("  鼠标悬停在画布上按 b   在当前鼠标位置新增矩形/圆形障碍")
@@ -208,13 +208,13 @@ class CanvasCommandMixin:
         print(f"已逆序所有路径点（共 {n} 个点）。P1 ↔ P{n} 已交换。")
 
     def _cmd_symmetry(self):
-        """将所有关键点的 y 坐标对称变换为 6-y（镜像翻转），同步翻转 theta 和 vy。"""
+        """将所有关键点的 y 坐标对称变换为 GRID_WIDTH-y（镜像翻转），同步翻转 theta 和 vy。"""
         if not self.points:
             print("当前没有路径点，无需对称操作。")
             return
 
         for p in self.points:
-            p.y = 6.0 - float(p.y)
+            p.y = GRID_WIDTH - float(p.y)
             # 镜像后航向角取反
             if p.theta is not None:
                 p.theta = -float(p.theta)
@@ -224,11 +224,11 @@ class CanvasCommandMixin:
 
         # 同步镜像障碍物
         for obs in getattr(self, "obstacles", []):
-            obs.y = 6.0 - float(obs.y)
+            obs.y = GRID_WIDTH - float(obs.y)
 
         self.redraw()
         print(
-            f"已完成对称变换：{len(self.points)} 个路径点的 y 坐标已映射为 6-y"
+            f"已完成对称变换：{len(self.points)} 个路径点的 y 坐标已映射为 {GRID_WIDTH}-y"
             f"（theta 和 vy 同步翻转）"
             + (f"，{len(getattr(self, 'obstacles', []))} 个障碍物同步镜像" if getattr(self, "obstacles", []) else "")
             + "。"

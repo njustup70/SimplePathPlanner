@@ -1306,7 +1306,8 @@ class CanvasRenderMixin:
         bx0, by0, bx1, by1 = self._grid_bounds_tuple()
         dx0, dy0, dx1, dy1 = grid_data_bounds(self._has_image, self._img_w, self._img_h, bx0, by0, bx1, by1)
         print(f"[信息] 网格数据坐标范围：x=[{dx0:.1f}, {dx1:.1f}]  y=[{dy0:.1f}, {dy1:.1f}]  "
-              f"|  尺寸={dx1-dx0:.0f}x{dy1-dy0:.0f}")
+              f"|  像素尺寸={abs(dx1-dx0):.0f}x{abs(dy1-dy0):.0f}"
+              f"  |  网格尺寸={GRID_HEIGHT:g}(x) x {GRID_WIDTH:g}(y)")
 
     def redraw(self):
         self.ax.cla()
